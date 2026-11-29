@@ -1,0 +1,20 @@
+{
+	"nodes":[
+		{"id":"part-d","type":"text","text":"## D. Incident Response & Backup\n* **Fixed Order:** `Detect → Triage → Contain → Preserve → Eradicate → Recover → Lessons`\n* **6 Playbooks:** Primary Host, Email/Account, Router, Family, VM, Client Data.\n* **3-2-1 Backup:** 3 copies, 2 media, 1 encrypted Offline copy + monthly restore test.\n\n📄 Details: [[04_Incident_Response_Playbooks_&_Backup]]","x":-120,"y":560,"width":460,"height":320,"color":"1"},
+		{"id":"part-c","type":"text","text":"## C. Professional Operations & Monitoring\n* **Engagement Security Gate:** No start without signed RoE + Scope Validation.\n* **During Engagement:** Strict scope/rate adherence; halt immediately on unexpected impact.\n* **Post-Engagement:** Close access, secure delivery, wipe/rotate secrets.\n* **Detection:** Monitor Accounts, Endpoints, Network, and Lab.\n\n📄 Details: [[03_Engagement_Gate_&_Monitoring]]","x":1100,"y":-20,"width":440,"height":320,"color":"2"},
+		{"id":"part-b","type":"text","text":"## B. Defense Hardening\n* **Identity:** Password Manager + Passkeys/FIDO2 + Email & GitHub hardening.\n* **Endpoints:** BitLocker/LUKS + Secure Boot + Standard User + Find My.\n* **Network & Router:** Updated Firmware, disable Remote Admin/WPS/UPnP, Guest Wi-Fi.\n* **Lab:** Isolated VMs, NAT/Host-only, lock Clipboard/Folders, verify tools.\n\n📄 Details: [[02_Defense_Hardening_(Identity_Endpoint_Router_Lab)]]","x":440,"y":-20,"width":460,"height":340,"color":"5"},
+		{"id":"psf-header","type":"text","text":"# 🛡️ Personal Security Framework (v1.0)\n**Personal & Professional Security Operating Model for a Penetration Tester**\n* **Governing Principle:** Assume any single layer can fail, and design the system so that a breach in one layer does not collapse the entire ecosystem.","x":320,"y":-280,"width":730,"height":180,"color":"6"},
+		{"id":"part-a","type":"text","text":"## A. Governing Rules & Charter\n* **Non-Negotiable Rules:** No testing without written authorization, no client data in unapproved AI, no Hack Back.\n* **Assets (D1–D6):** Identity, Devices, Home Network, Family, Lab, Clients.\n* **Trust Zones:** Isolate Personal / Family / Pentest / IoT-Guest / Client.\n\n📄 Details: [[01_Charter_Threat_Model_&_Trust_Zones]]","x":-120,"y":0,"width":440,"height":320,"color":"6"},
+		{"id":"part-e","type":"text","text":"## E. Operations, KPIs & 30-Day Plan\n* **Routine:** Daily (2-5m) | Weekly (15m) | Monthly (30-45m) | Quarterly (60-90m).\n* **Maturity Model:** `L0` to `L4`.\n* **KPIs:** 100% MFA, 100% Disk Encryption, 0 leftover secrets.\n* **30-Day Plan:** Visibility → Identity → Endpoints → Network → Lab → Backup → Validate.\n\n📄 Details: [[05_Operations_KPIs_Maturity_&_30Day_Plan]]","x":440,"y":560,"width":460,"height":320,"color":"4"},
+		{"id":"templates-node","type":"text","text":"## 📋 Operational Templates\n* Asset Register\n* Risk Register\n* Pre-Engagement Gate\n* Incident Log\n* Exception Register\n* Monthly Review Checklist\n\n📄 Templates: [[06_Operational_Templates]]","x":1120,"y":600,"width":420,"height":320,"color":"3"}
+	],
+	"edges":[
+		{"id":"e-h-a","fromNode":"psf-header","fromSide":"bottom","toNode":"part-a","toSide":"top"},
+		{"id":"e-h-b","fromNode":"psf-header","fromSide":"bottom","toNode":"part-b","toSide":"top"},
+		{"id":"e-a-b","fromNode":"part-a","fromSide":"right","toNode":"part-b","toSide":"left","label":"Build"},
+		{"id":"e-b-c","fromNode":"part-b","fromSide":"right","toNode":"part-c","toSide":"left","label":"Operate"},
+		{"id":"e-a-d","fromNode":"part-a","fromSide":"bottom","toNode":"part-d","toSide":"top","label":"If Breached"},
+		{"id":"e-d-e","fromNode":"part-d","fromSide":"right","toNode":"part-e","toSide":"left","label":"Improve"},
+		{"id":"e-c-t","fromNode":"part-c","fromSide":"bottom","toNode":"templates-node","toSide":"top","label":"Log & Verify"}
+	]
+}
